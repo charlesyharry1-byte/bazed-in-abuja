@@ -2,7 +2,6 @@
 
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { Shield } from "lucide-react";
-import { NDA_SIGNED_EVENT, NDA_STORAGE_KEY, NDA_TESTER_NAME_KEY } from "@/components/auth/NdaGate";
 
 const FIELD_SELECTOR = "input, textarea, select, [contenteditable='true']";
 const TEXT_FIELD_SELECTOR = "input, textarea, [contenteditable='true']";
@@ -30,35 +29,13 @@ function isCaptureShortcut(event: KeyboardEvent) {
   return event.metaKey && event.shiftKey && digit;
 }
 
-function readTesterName() {
-  const signed = window.localStorage.getItem(NDA_TESTER_NAME_KEY)?.trim();
-  if (signed) return signed.slice(0, 80);
-  const accepted = window.localStorage.getItem(NDA_STORAGE_KEY) === "1";
-  return accepted ? "Authorized Tester" : "Guest";
-}
-
 export function ScreenShield({ children }: { children: ReactNode }) {
   const titleId = useId();
   const rootRef = useRef<HTMLDivElement>(null);
   const veilRef = useRef<HTMLDivElement>(null);
   const resumeRef = useRef<HTMLButtonElement>(null);
   const [shielded, setShielded] = useState(false);
-  const [testerName, setTesterName] = useState<string | null>(null);
   const selectOpen = useRef(false);
-
-  useEffect(() => {
-    function refreshName() {
-      setTesterName(readTesterName());
-    }
-
-    refreshName();
-    window.addEventListener(NDA_SIGNED_EVENT, refreshName);
-    window.addEventListener("storage", refreshName);
-    return () => {
-      window.removeEventListener(NDA_SIGNED_EVENT, refreshName);
-      window.removeEventListener("storage", refreshName);
-    };
-  }, []);
 
   useEffect(() => {
     const root = rootRef.current;
@@ -180,8 +157,6 @@ export function ScreenShield({ children }: { children: ReactNode }) {
     setShielded(false);
   }
 
-  const watermark = testerName ? `${testerName} • CONFIDENTIAL NDA PREVIEW` : null;
-
   return (
     <div ref={rootRef} className="screen-shield select-none [&_input]:select-text [&_textarea]:select-text">
       <style>{`
@@ -199,30 +174,6 @@ export function ScreenShield({ children }: { children: ReactNode }) {
       `}</style>
 
       <div inert={shielded || undefined}>{children}</div>
-
-      {watermark && (
-        <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-[80] select-none overflow-hidden">
-          <div className="absolute left-1/2 top-1/2 flex w-[200vmax] -translate-x-1/2 -translate-y-1/2 -rotate-[28deg] flex-col gap-y-16">
-            {Array.from({ length: 12 }, (_, row) => (
-              <div
-                key={row}
-                className="flex justify-center gap-x-16"
-                style={{ marginLeft: row % 2 === 0 ? 0 : "7rem" }}
-              >
-                {Array.from({ length: 6 }, (_, column) => (
-                  <span
-                    key={column}
-                    className="relative inline-block whitespace-nowrap text-[12px] font-bold tracking-[0.18em]"
-                  >
-                    <span className="text-lime-200/35">{watermark}</span>
-                    <span className="absolute inset-0 text-[#071318]/20">{watermark}</span>
-                  </span>
-                ))}
-              </div>
-            ))}
-          </div>
-        </div>
-      )}
 
       <div
         ref={veilRef}
