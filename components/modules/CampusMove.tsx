@@ -1,5 +1,6 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { FormEvent, useEffect, useState } from "react";
 import { QRCodeSVG } from "qrcode.react";
 import { Bus, Clock3, MapPin, QrCode, Search, Trash2, Users } from "lucide-react";
@@ -15,6 +16,18 @@ import {
   type Session,
 } from "@/lib/campus";
 import { btnGold, btnGhost, card, eyebrow, field, figure, pageTitle } from "@/components/ui/chrome";
+
+const BazeCampusMap = dynamic(
+  () => import("@/components/modules/BazeCampusMap").then((mod) => mod.BazeCampusMap),
+  {
+    ssr: false,
+    loading: () => (
+      <div className={`${card} grid h-[480px] place-items-center p-6 text-sm font-medium text-slate-500`}>
+        Loading the campus map…
+      </div>
+    ),
+  },
+);
 
 const PURPOSES = [
   "Parent / guardian visit",
@@ -93,7 +106,7 @@ export function CampusMove({
         <p className={eyebrow}>CAMPUS MOVE</p>
         <h1 className={pageTitle}>Abuja to Baze</h1>
         <p className="mt-1 text-sm text-slate-500">
-          Live shuttle board, Main Gate passes, and the block finder.
+          Live shuttle board, Main Gate passes, and the class wayfinder.
         </p>
       </header>
 
@@ -288,6 +301,8 @@ export function CampusMove({
         ))}
       </section>
       </div>
+
+      <BazeCampusMap />
 
       <section className="space-y-3">
         <h2 className="text-sm font-extrabold text-slate-950">Campus block and room finder</h2>
