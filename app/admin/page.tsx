@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { AdminCommandCenter } from "@/components/admin/AdminCommandCenter";
+import { ScreenShield } from "@/components/security/ScreenShield";
 import type { MenuItem } from "@/data/bazeCampusData";
 import type { Booking, EatsOrder, GatePass, MarketListing } from "@/lib/campus";
 
@@ -17,8 +18,10 @@ export default function AdminPage() {
   const bookings: Booking[] = [];
 
   return (
-    <AdminCommandCenter
-      fallbacks={{ menuItems, marketItems, marketHidden, orders, gatePasses, bookings }}
-    />
+    <ScreenShield>
+      <AdminCommandCenter
+        fallbacks={{ menuItems, marketItems, marketHidden, orders, gatePasses, bookings }}
+      />
+    </ScreenShield>
   );
 }

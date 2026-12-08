@@ -6,6 +6,8 @@ import { BazedLogo } from "@/components/brand/BazedLogo";
 import { supabase } from "@/lib/supabase";
 
 export const NDA_STORAGE_KEY = "bazed_nda_accepted_v1";
+export const NDA_TESTER_NAME_KEY = "bazed_nda_tester_name_v1";
+export const NDA_SIGNED_EVENT = "bazed-nda-signed";
 
 const CLAUSES = [
   "This private beta is shared only so you can evaluate Bazed in Abuja. Access is personal, limited, and does not grant any license beyond viewing the preview on this device.",
@@ -80,6 +82,8 @@ function NdaScreen({ onAccepted }: { onAccepted: () => void }) {
     }
 
     window.localStorage.setItem(NDA_STORAGE_KEY, "1");
+    window.localStorage.setItem(NDA_TESTER_NAME_KEY, testerName);
+    window.dispatchEvent(new Event(NDA_SIGNED_EVENT));
     setSaving(false);
     onAccepted();
   }
