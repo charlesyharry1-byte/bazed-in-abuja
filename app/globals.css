@@ -1,26 +1,193 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #f4f7f5;
+  --foreground: #062c22;
+  --baze-lime: #a3e635;
+  --baze-emerald: #10b981;
+  --baze-obsidian: #071318;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-lime-brand: #a3e635;
+  --color-emerald-brand: #10b981;
+  --font-sans: var(--font-plus-jakarta), "Plus Jakarta Sans", sans-serif;
 }
 
 body {
-  background: var(--background);
+  background: #f4f7f5;
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-plus-jakarta), "Plus Jakarta Sans", sans-serif;
+}
+
+.campus-canvas {
+  background-color: #f4f7f5;
+  background-image:
+    radial-gradient(ellipse 80% 48% at 100% -12%, rgba(163, 230, 53, 0.28), transparent 56%),
+    radial-gradient(ellipse 55% 42% at -8% 8%, rgba(16, 185, 129, 0.16), transparent 52%),
+    radial-gradient(ellipse 40% 30% at 70% 100%, rgba(13, 148, 136, 0.08), transparent 60%);
+  color: #062c22;
+}
+
+.dark.campus-canvas {
+  color-scheme: dark;
+  background-color: #060d10;
+  background-image:
+    radial-gradient(ellipse 70% 46% at 100% -14%, rgba(16, 185, 129, 0.22), transparent 56%),
+    radial-gradient(ellipse 48% 36% at 0% 20%, rgba(163, 230, 53, 0.08), transparent 54%);
+  color: #e7f6ee;
+}
+
+.exam:not(.dark).campus-canvas {
+  background-color: #eef6e4;
+}
+
+.glass {
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(18px);
+}
+
+.dark .glass {
+  background: rgba(7, 19, 24, 0.78);
+  border-color: rgba(163, 230, 53, 0.16);
+}
+
+.dark .bg-white,
+.dark .bg-white\/70,
+.dark .bg-white\/75,
+.dark .bg-white\/80,
+.dark .bg-white\/90 {
+  background-color: rgba(12, 28, 26, 0.92);
+}
+
+.dark .bg-\[\#F4F7F5\] {
+  background-color: #060d10;
+}
+
+.dark .text-slate-950,
+.dark .text-\[\#0A2540\],
+.dark .text-\[\#0F172A\] {
+  color: #e7f6ee;
+}
+
+.dark .fill-slate-950,
+.dark .fill-\[\#0A2540\],
+.dark .fill-\[\#062C22\] {
+  fill: #e7f6ee;
+}
+
+.dark .text-emerald-600,
+.dark .text-emerald-700,
+.dark .text-teal-700 {
+  color: #a3e635;
+}
+
+.dark .text-slate-400,
+.dark .text-slate-500,
+.dark .text-slate-600 {
+  color: #9fb3aa;
+}
+
+.dark .border-slate-200,
+.dark .border-emerald-100,
+.dark .border-emerald-200 {
+  border-color: rgba(167, 243, 208, 0.16);
+}
+
+.dark .bg-emerald-50 {
+  background-color: rgba(16, 185, 129, 0.16);
+}
+
+.dark .bg-rose-50 {
+  background-color: rgba(244, 63, 94, 0.14);
+}
+
+.dark .bg-amber-50 {
+  background-color: rgba(251, 191, 36, 0.14);
+}
+
+.dark .text-emerald-800 {
+  color: #bbf7d0;
+}
+
+.dark .text-rose-600,
+.dark .text-rose-700 {
+  color: #fda4af;
+}
+
+.dark input,
+.dark select,
+.dark textarea {
+  color: #e7f6ee;
+}
+
+.dark input::placeholder,
+.dark textarea::placeholder {
+  color: #8aa399;
+}
+
+/* Bright chips keep obsidian ink after the slate remap above. */
+.dark .bg-lime-400,
+.dark .bg-lime-300,
+.dark .bg-amber-400,
+.dark .bg-\[\#84CC16\],
+.dark .from-lime-400 {
+  color: #020617;
+}
+
+@keyframes pass-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes live-pulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.72);
+  }
+}
+
+.pass-in {
+  animation: pass-in 0.45s ease;
+}
+
+.live-dot {
+  animation: live-pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes mic-glow {
+  0% {
+    box-shadow: 0 0 0 0 rgba(163, 230, 53, 0.55);
+  }
+  100% {
+    box-shadow: 0 0 0 14px rgba(163, 230, 53, 0);
+  }
+}
+
+.mic-live {
+  animation: mic-glow 1.15s ease-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pass-in,
+  .live-dot,
+  .mic-live {
+    animation: none;
+  }
 }

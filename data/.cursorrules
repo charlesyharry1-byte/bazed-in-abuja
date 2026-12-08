@@ -1,0 +1,15 @@
+# Project: Bazed in Abuja (Baze University Campus Super-App)
+- Stack: Next.js App Router, TypeScript, Tailwind CSS, `lucide-react`, `qrcode.react`.
+- Visual Design: Full-width responsive web app (`w-full min-h-screen`). From `lg` up, a fixed left sidebar (`w-64`) holds the Bazed in Abuja brand, the user faculty badge, Dark Mode and Exam Mode toggles, and navigation (Dashboard, Campus Move, Baze Eats & Market, Academics & Clearance, Spaces & Lost/Found). The main column is `max-w-7xl mx-auto p-6 lg:p-8` with 2- and 3-column responsive grids. Below `lg`, keep the mobile header and bottom navigation. Colors stay Baze Deep Navy (`#0A2540`), Warm Gold (`#E6A817`), Slate (`#0F172A`), and crisp 1px borders. No emojis—use `lucide-react` icons everywhere. Do not bring back a `max-w-md` phone frame.
+- Data Source: Import all seed data from `@/data/bazeCampusData` (`BAZE_FACULTIES`, `ABUJA_SHUTTLES`, `CAMPUS_LANDMARKS`, `BAZE_EATERIES`, `INITIAL_MARKET_ITEMS`, `LECTURER_SLOTS`, `STUDY_SPACES`, `FACULTY_DRESS_RULES`, `BAZE_PORTALS`).
+- Persistence: Save bookings, gate passes, cafeteria orders, market posts, attendance logs, and lost-and-found items in `localStorage`.
+- Required Screens & Interactive Functions:
+  1. **Auth Gate (`components/auth/BazeLoginGate.tsx`):** Validate `@bazeuniversity.edu.ng` email + faculty selector + "Launch Instant Campus Demo" button.
+  2. **Home Dashboard (`components/modules/HomeDashboard.tsx`):** Hero card with quick QR Gate Pass trigger, 2-column service grid, and a "One-Tap Official Portals & Campus SOS" card linking to `BAZE_PORTALS` and Security/Clinic contacts.
+  3. **Campus Move (`components/modules/CampusMove.tsx`):** Live Abuja shuttles (`ABUJA_SHUTTLES`), interactive **QR Visitor Gate Pass Generator** (`QRCodeSVG`), and a searchable **Campus Block & Room Finder** (`CAMPUS_LANDMARKS`).
+  4. **Baze Eats & Market (`components/modules/BazeMarket.tsx`):** Toggle between **Campus Dining Pre-Order** (`BAZE_EATERIES`: Bream, Terminal, W Sauce, Bring Papa) and **Student Marketplace** (`INITIAL_MARKET_ITEMS` with search, category filters, `₦` pricing, and a working modal/form to post new listings).
+  5. **Academics & Clearance (`components/modules/AcademicConnect.tsx`):**
+     - **75% Attendance Eligibility Calculator:** Interactive slider/inputs for total classes vs. missed classes showing exact percentage and green/red exam eligibility status.
+     - **Lecturer Office-Hour Booking** (`LECTURER_SLOTS`).
+     - **Faculty Dress Code & Exam Clearance Checklist** (`FACULTY_DRESS_RULES`).
+  6. **Spaces & Lost/Found (`components/modules/SpacesAndHelp.tsx`):** Reserve `STUDY_SPACES` and view/post to the Campus Lost & Found board.
