@@ -31,7 +31,7 @@ export function AppShell({
   children: ReactNode;
 }) {
   return (
-    <div className={`campus-canvas min-h-screen w-full ${dark ? "dark" : ""} ${exam ? "exam" : ""}`}>
+    <div className={`campus-canvas min-h-screen w-full overflow-x-hidden ${dark ? "dark" : ""} ${exam ? "exam" : ""}`}>
       <SideNav
         session={session}
         tab={tab}
@@ -43,8 +43,8 @@ export function AppShell({
         onSignOut={onSignOut}
       />
 
-      <div className="flex min-h-screen w-full flex-col lg:pl-64">
-        <header className="glass sticky top-0 z-30 border-b border-emerald-100 lg:hidden">
+      <div className="flex min-h-screen w-full min-w-0 flex-col overflow-x-hidden lg:pl-64">
+        <header className="glass sticky top-0 z-30 border-b border-emerald-100 pt-[env(safe-area-inset-top)] lg:hidden">
           <div className="flex items-center justify-between gap-3 px-4 py-3">
             <div className="min-w-0">
               <BazedLogo size={34} tone="on-light" />
@@ -93,7 +93,7 @@ export function AppShell({
           </div>
         )}
 
-        <div className="mx-auto w-full max-w-7xl flex-1 p-6 pb-28 lg:p-8">{children}</div>
+        <div className="mx-auto w-full min-w-0 max-w-7xl flex-1 overflow-x-hidden p-6 pb-[calc(7rem+env(safe-area-inset-bottom))] lg:p-8">{children}</div>
       </div>
 
       <BottomNav tab={tab} onChange={onChange} />

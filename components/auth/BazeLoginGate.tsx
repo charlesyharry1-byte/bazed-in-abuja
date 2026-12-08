@@ -38,8 +38,8 @@ export function BazeLoginGate({
   const emailReady = isBazeEmail(email);
 
   return (
-    <div className="grid min-h-screen w-full lg:grid-cols-2">
-      <div className="relative overflow-hidden bg-gradient-to-br from-[#062C22] via-[#0A3D2E] to-[#0F172A] px-6 pb-16 pt-14 text-white lg:flex lg:flex-col lg:justify-center lg:px-16 lg:py-20">
+    <div className="grid min-h-screen w-full overflow-x-hidden lg:grid-cols-2">
+      <div className="relative overflow-hidden bg-gradient-to-br from-[#062C22] via-[#0A3D2E] to-[#0F172A] px-6 pb-16 pt-[calc(3.5rem+env(safe-area-inset-top))] text-white lg:flex lg:flex-col lg:justify-center lg:px-16 lg:py-20">
         <div className="pointer-events-none absolute -right-16 top-0 h-64 w-64 rounded-full bg-lime-400/25 blur-3xl" />
         <div className="pointer-events-none absolute bottom-0 left-0 h-48 w-48 rounded-full bg-emerald-400/20 blur-3xl" />
         <div className="pointer-events-none absolute right-10 top-1/2 h-40 w-40 rounded-full bg-teal-400/20 blur-2xl" />

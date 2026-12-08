@@ -57,10 +57,10 @@ export function AdminCommandCenter({ fallbacks }: { fallbacks?: Partial<AdminFal
   }
 
   return (
-    <div className="min-h-screen w-full bg-[#071318] text-white">
+    <div className="min-h-screen w-full overflow-x-hidden bg-[#071318] text-white">
       <div className="pointer-events-none fixed inset-0 bg-[radial-gradient(ellipse_70%_40%_at_100%_-10%,rgba(163,230,53,0.18),transparent_55%),radial-gradient(ellipse_40%_30%_at_0%_20%,rgba(16,185,129,0.16),transparent_50%)]" />
       <div className="relative w-full">
-        <header className="sticky top-0 z-20 border-b border-white/10 bg-[#071318]/85 px-4 py-4 backdrop-blur-xl lg:px-8">
+        <header className="sticky top-0 z-20 border-b border-white/10 bg-[#071318]/85 px-4 pt-[calc(1rem+env(safe-area-inset-top))] pb-4 backdrop-blur-xl lg:px-8 lg:pt-4">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <BazedLogo size={42} tone="on-dark" />
             <Link
@@ -72,7 +72,7 @@ export function AdminCommandCenter({ fallbacks }: { fallbacks?: Partial<AdminFal
             </Link>
           </div>
           <p className="mt-4 text-[11px] font-bold tracking-[0.22em] text-lime-300">ADMIN COMMAND CENTER</p>
-          <div className="mt-3 flex gap-2 overflow-x-auto pb-1" role="tablist" aria-label="Command center role">
+          <div className="no-scrollbar mt-3 flex w-full min-w-0 gap-2 overflow-x-auto overscroll-x-contain pb-1" role="tablist" aria-label="Command center role">
             {ROLES.map((item) => {
               const Icon = item.icon;
               const active = role === item.id;
@@ -97,7 +97,7 @@ export function AdminCommandCenter({ fallbacks }: { fallbacks?: Partial<AdminFal
           </div>
         </header>
 
-        <main className="w-full px-4 py-6 lg:px-8 lg:py-8">
+        <main className="w-full min-w-0 overflow-x-hidden px-4 py-6 lg:px-8 lg:py-8">
           {role === "vendor" && (
             <VendorPortal
               menuItems={menuItems}

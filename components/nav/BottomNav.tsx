@@ -32,10 +32,10 @@ export function BottomNav({
   onChange: (tab: CampusTab) => void;
 }) {
   return (
-    <div className="pointer-events-none fixed inset-x-0 bottom-0 z-40 flex justify-center px-3 pb-[max(0.85rem,env(safe-area-inset-bottom))] lg:hidden">
+    <div className="pointer-events-none fixed inset-x-0 bottom-0 z-40 flex justify-center px-3 pb-[env(safe-area-inset-bottom)] lg:hidden">
       <nav
         aria-label="Mobile campus modules"
-        className="pointer-events-auto flex w-full items-stretch gap-1 rounded-full border border-lime-400/20 bg-[#071318]/85 p-1.5 shadow-[0_16px_40px_rgba(6,13,16,0.5)] backdrop-blur-xl"
+        className="pointer-events-auto mb-3 flex w-full items-stretch gap-1 rounded-full border border-lime-400/20 bg-[#071318]/85 p-1.5 shadow-[0_16px_40px_rgba(6,13,16,0.5)] backdrop-blur-xl"
       >
         {CAMPUS_NAV.map((item) => {
           const Icon = item.icon;

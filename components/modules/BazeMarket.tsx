@@ -222,7 +222,7 @@ export function BazeMarket({
             )}
           </section>
 
-          <div className="flex gap-2 overflow-x-auto pb-1">
+          <div className="no-scrollbar flex w-full min-w-0 gap-2 overflow-x-auto overscroll-x-contain pb-1">
             {BAZE_RESTAURANTS.map((place) => {
               const count = (menuItems ?? []).filter((item) => item.restaurantId === place.id && item.available).length;
               const active = place.id === restaurant.id;
@@ -383,7 +383,7 @@ export function BazeMarket({
               placeholder="Search listings, sellers, pickup"
             />
           </label>
-          <div className="flex gap-2 overflow-x-auto pb-1">
+          <div className="no-scrollbar flex w-full min-w-0 gap-2 overflow-x-auto overscroll-x-contain pb-1">
             {CATEGORIES.map((item) => (
               <button
                 key={item}

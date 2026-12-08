@@ -24,6 +24,14 @@ body {
   font-family: var(--font-plus-jakarta), "Plus Jakarta Sans", sans-serif;
 }
 
+@utility no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
 .campus-canvas {
   background-color: #f4f7f5;
   background-image:

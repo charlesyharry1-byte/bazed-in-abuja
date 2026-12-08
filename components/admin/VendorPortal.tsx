@@ -108,7 +108,7 @@ export function VendorPortal({
         </p>
       </div>
 
-      <div className="flex gap-2 overflow-x-auto pb-1">
+      <div className="no-scrollbar flex w-full min-w-0 gap-2 overflow-x-auto overscroll-x-contain pb-1">
         {BAZE_RESTAURANTS.map((place) => {
           const active = place.id === restaurant.id;
           const count = (menuItems ?? []).filter((item) => item.restaurantId === place.id).length;

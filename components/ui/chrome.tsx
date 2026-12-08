@@ -30,7 +30,7 @@ export const pageTitle =
   "mt-1 text-2xl font-extrabold tracking-tight text-slate-950";
 
 export function AppCanvas({ children }: { children: ReactNode }) {
-  return <div className="campus-canvas min-h-screen w-full">{children}</div>;
+  return <div className="campus-canvas min-h-screen w-full overflow-x-hidden">{children}</div>;
 }
 
 export function Modal({
