@@ -17,19 +17,23 @@ export function BazedLogo({
 }: BazedLogoProps) {
   const gradientId = `bazed-mark-${useId().replace(/:/g, "")}`;
   const onDark = tone === "on-dark";
+  const compactLockup = showWordmark && !prominent;
+  const markSize = compactLockup ? 44 : size;
 
   return (
     <div
       role="img"
       aria-label="Bazed in Abuja"
-      className={`inline-flex items-center ${prominent ? "gap-3.5" : "gap-2.5"} ${className}`}
+      className={`inline-flex max-w-full items-center ${prominent ? "gap-3.5" : "gap-2"} ${className}`}
     >
       <svg
-        width={size}
-        height={size}
+        width={markSize}
+        height={markSize}
         viewBox="0 0 64 64"
         aria-hidden="true"
-        className="shrink-0 drop-shadow-[0_10px_18px_rgba(16,185,129,0.45)]"
+        className={`shrink-0 drop-shadow-[0_10px_18px_rgba(16,185,129,0.45)] ${
+          compactLockup ? "h-11 w-11" : ""
+        }`}
       >
         <defs>
           <linearGradient
@@ -67,8 +71,10 @@ export function BazedLogo({
             />
           </span>
           <span
-            className={`mt-1.5 inline-flex rounded-full bg-lime-400 font-bold tracking-[0.16em] text-slate-950 ${
-              prominent ? "px-2.5 py-1 text-[11px]" : "px-1.5 py-0.5 text-[9px]"
+            className={`inline-flex rounded-full bg-lime-400 font-bold text-slate-950 ${
+              prominent
+                ? "mt-1.5 px-2.5 py-1 text-[11px] tracking-[0.16em]"
+                : "mt-1 px-1.5 py-0.5 text-[9px] leading-none tracking-[0.06em]"
             }`}
           >
             IN ABUJA

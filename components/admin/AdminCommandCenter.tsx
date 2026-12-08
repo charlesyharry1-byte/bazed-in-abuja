@@ -62,7 +62,7 @@ export function AdminCommandCenter({ fallbacks }: { fallbacks?: Partial<AdminFal
       <div className="relative w-full">
         <header className="sticky top-0 z-20 border-b border-white/10 bg-[#071318]/85 px-4 pt-[calc(1rem+env(safe-area-inset-top))] pb-4 backdrop-blur-xl lg:px-8 lg:pt-4">
           <div className="flex flex-wrap items-center justify-between gap-4">
-            <BazedLogo size={42} tone="on-dark" />
+            <BazedLogo size={44} tone="on-dark" className="max-w-full" />
             <Link
               href="/"
               className="inline-flex items-center gap-2 rounded-xl border border-white/15 px-3 py-2 text-sm font-bold text-white transition hover:border-lime-400 hover:text-lime-300"

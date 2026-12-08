@@ -29,7 +29,7 @@ export function SideNav({
   return (
     <aside className="fixed inset-y-0 left-0 z-40 hidden w-64 flex-col border-r border-lime-400/10 bg-[#071318] text-white shadow-[8px_0_40px_rgba(6,13,16,0.35)] lg:flex">
       <div className="border-b border-white/10 px-4 py-5">
-        <BazedLogo size={44} tone="on-dark" className="w-full" />
+        <BazedLogo size={44} tone="on-dark" className="w-full max-w-full" />
         <p className="mt-4 inline-flex max-w-full rounded-full bg-lime-400/15 px-2.5 py-1 text-xs font-bold leading-5 text-lime-300">
           {session.faculty}
         </p>

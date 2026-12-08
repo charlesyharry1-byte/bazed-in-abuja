@@ -45,12 +45,12 @@ export function AppShell({
 
       <div className="flex min-h-screen w-full min-w-0 flex-col overflow-x-hidden lg:pl-64">
         <header className="glass sticky top-0 z-30 border-b border-emerald-100 pt-[env(safe-area-inset-top)] lg:hidden">
-          <div className="flex items-center justify-between gap-3 px-4 py-3">
+          <div className="flex items-center justify-between gap-2 px-3 py-3 sm:gap-3 sm:px-4">
             <div className="min-w-0">
-              <BazedLogo size={34} tone="on-light" />
+              <BazedLogo size={44} tone="on-light" />
               <p className="mt-1 truncate text-[11px] font-bold text-emerald-700">{session.faculty}</p>
             </div>
-            <div className="flex shrink-0 items-center gap-2">
+            <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
               <ModeSwitch
                 compact
                 label="Dark Mode"
