@@ -2,8 +2,9 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { ArrowLeft, LayoutDashboard, Shield, Store } from "lucide-react";
+import { ArrowLeft, LayoutDashboard, Lock, Shield, Store } from "lucide-react";
 import { BazedLogo } from "@/components/brand/BazedLogo";
+import { AdminPinLock, type StaffGrant } from "@/components/admin/AdminPinLock";
 import { useCampusStore } from "@/components/state/useCampusStore";
 import { SecurityGate } from "@/components/admin/SecurityGate";
 import { SuperAdmin } from "@/components/admin/SuperAdmin";
@@ -28,6 +29,24 @@ const ROLES = [
 
 type AdminRole = (typeof ROLES)[number]["id"];
 
+const GRANT_KEY = "bazed_admin_role";
+
+function readGrant(): StaffGrant | null {
+  try {
+    const saved = sessionStorage.getItem(GRANT_KEY);
+    if (saved === "vendor" || saved === "security" || saved === "admin") return saved;
+  } catch {
+    return null;
+  }
+  return null;
+}
+
+function tabForGrant(grant: StaffGrant, preferred: AdminRole): AdminRole {
+  if (grant === "vendor") return "vendor";
+  if (grant === "security") return "security";
+  return preferred;
+}
+
 export function AdminCommandCenter({ fallbacks }: { fallbacks?: Partial<AdminFallbacks> }) {
   const store = useCampusStore();
   const menuItems = store.menuItems ?? fallbacks?.menuItems ?? [];
@@ -37,10 +56,16 @@ export function AdminCommandCenter({ fallbacks }: { fallbacks?: Partial<AdminFal
   const gatePasses = store.passes ?? fallbacks?.gatePasses ?? [];
   const bookings = store.bookings ?? fallbacks?.bookings ?? [];
   const [role, setRole] = useState<AdminRole>("vendor");
+  const [grant, setGrant] = useState<StaffGrant | null>(null);
+  const [checked, setChecked] = useState(false);
 
   useEffect(() => {
+    const nextGrant = readGrant();
     const saved = localStorage.getItem("baze.admin.role");
-    if (saved === "vendor" || saved === "security" || saved === "src") setRole(saved);
+    const preferred = saved === "vendor" || saved === "security" || saved === "src" ? saved : "vendor";
+    setGrant(nextGrant);
+    if (nextGrant) setRole(tabForGrant(nextGrant, preferred));
+    setChecked(true);
   }, []);
 
   function choose(next: AdminRole) {
@@ -48,12 +73,43 @@ export function AdminCommandCenter({ fallbacks }: { fallbacks?: Partial<AdminFal
     localStorage.setItem("baze.admin.role", next);
   }
 
-  if (!store.ready) {
+  function unlock(next: StaffGrant) {
+    const tab: AdminRole = next === "admin" ? "src" : next;
+    try {
+      sessionStorage.setItem(GRANT_KEY, next);
+    } catch {
+      /* session storage can be unavailable in private modes */
+    }
+    setGrant(next);
+    setRole(tab);
+    localStorage.setItem("baze.admin.role", tab);
+  }
+
+  function lockPortal() {
+    try {
+      sessionStorage.removeItem(GRANT_KEY);
+    } catch {
+      /* ignore */
+    }
+    setGrant(null);
+  }
+
+  const visibleRoles = ROLES.filter((item) => {
+    if (grant === "admin") return true;
+    if (grant === "security") return item.id === "security";
+    return item.id === "vendor";
+  });
+
+  if (!checked || (grant && !store.ready)) {
     return (
       <div className="grid min-h-screen place-items-center bg-[#071318] text-white">
         <BazedLogo size={72} prominent tone="on-dark" />
       </div>
     );
+  }
+
+  if (!grant) {
+    return <AdminPinLock onUnlock={unlock} />;
   }
 
   return (
@@ -63,17 +119,27 @@ export function AdminCommandCenter({ fallbacks }: { fallbacks?: Partial<AdminFal
         <header className="sticky top-0 z-20 border-b border-white/10 bg-[#071318]/85 px-4 pt-[calc(1rem+env(safe-area-inset-top))] pb-4 backdrop-blur-xl lg:px-8 lg:pt-4">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <BazedLogo size={44} tone="on-dark" className="max-w-full" />
-            <Link
-              href="/"
-              className="inline-flex items-center gap-2 rounded-xl border border-white/15 px-3 py-2 text-sm font-bold text-white transition hover:border-lime-400 hover:text-lime-300"
-            >
-              <ArrowLeft size={16} />
-              Student app
-            </Link>
+            <div className="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                onClick={lockPortal}
+                className="inline-flex items-center gap-2 rounded-xl border border-white/15 px-3 py-2 text-sm font-bold text-white transition hover:border-lime-400 hover:text-lime-300"
+              >
+                <Lock size={16} />
+                Lock Portal
+              </button>
+              <Link
+                href="/"
+                className="inline-flex items-center gap-2 rounded-xl border border-white/15 px-3 py-2 text-sm font-bold text-white transition hover:border-lime-400 hover:text-lime-300"
+              >
+                <ArrowLeft size={16} />
+                Back to Student App
+              </Link>
+            </div>
           </div>
           <p className="mt-4 text-[11px] font-bold tracking-[0.22em] text-lime-300">ADMIN COMMAND CENTER</p>
           <div className="no-scrollbar mt-3 flex w-full min-w-0 gap-2 overflow-x-auto overscroll-x-contain pb-1" role="tablist" aria-label="Command center role">
-            {ROLES.map((item) => {
+            {visibleRoles.map((item) => {
               const Icon = item.icon;
               const active = role === item.id;
               return (
@@ -98,7 +164,7 @@ export function AdminCommandCenter({ fallbacks }: { fallbacks?: Partial<AdminFal
         </header>
 
         <main className="w-full min-w-0 overflow-x-hidden px-4 py-6 lg:px-8 lg:py-8">
-          {role === "vendor" && (
+          {role === "vendor" && (grant === "vendor" || grant === "admin") && (
             <VendorPortal
               menuItems={menuItems}
               orders={orders}
@@ -108,8 +174,10 @@ export function AdminCommandCenter({ fallbacks }: { fallbacks?: Partial<AdminFal
               onStatus={store.setOrderStatus}
             />
           )}
-          {role === "security" && <SecurityGate passes={gatePasses} onCheckIn={store.checkInPass} />}
-          {role === "src" && (
+          {role === "security" && (grant === "security" || grant === "admin") && (
+            <SecurityGate passes={gatePasses} onCheckIn={store.checkInPass} />
+          )}
+          {role === "src" && grant === "admin" && (
             <SuperAdmin
               passes={gatePasses}
               orders={orders}
