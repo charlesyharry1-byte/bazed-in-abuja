@@ -1,9 +1,92 @@
 "use client";
 
-import { Bus, Eye, EyeOff, Ticket, Trash2, UtensilsCrossed } from "lucide-react";
+import { useEffect, useState } from "react";
+import { Bus, Eye, EyeOff, FileLock, Ticket, Trash2, UtensilsCrossed } from "lucide-react";
 import { ABUJA_SHUTTLES, INITIAL_MARKET_ITEMS } from "@/data/bazeCampusData";
 import { naira, todayInputValue, type Booking, type EatsOrder, type GatePass, type MarketListing } from "@/lib/campus";
+import { supabase } from "@/lib/supabase";
 import { btnGhost, card, figure } from "@/components/ui/chrome";
+
+type NdaAcceptance = {
+  tester_name: string;
+  tester_email: string | null;
+  created_at: string;
+};
+
+function SignedNdas() {
+  const [rows, setRows] = useState<NdaAcceptance[]>([]);
+  const [status, setStatus] = useState<"loading" | "ready" | "offline" | "error">("loading");
+
+  useEffect(() => {
+    const client = supabase;
+    if (!client) {
+      setStatus("offline");
+      return;
+    }
+
+    let active = true;
+    client
+      .from("nda_acceptances")
+      .select("tester_name, tester_email, created_at")
+      .order("created_at", { ascending: false })
+      .then(({ data, error }) => {
+        if (!active) return;
+        if (error) {
+          setStatus("error");
+          return;
+        }
+        setRows((data ?? []) as NdaAcceptance[]);
+        setStatus("ready");
+      });
+
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  return (
+    <section className="rounded-2xl border border-white/10 bg-[#071318]/70 p-4">
+      <div className="flex items-center justify-between gap-3">
+        <div className="flex items-center gap-2">
+          <FileLock size={16} className="text-lime-300" />
+          <h3 className="text-sm font-extrabold text-white">Signed NDAs</h3>
+        </div>
+        <p className="text-[11px] font-bold tracking-wide text-white/45">
+          {status === "ready" ? `${rows.length} accepted` : "Audit log"}
+        </p>
+      </div>
+
+      {status === "loading" && <p className="mt-3 text-xs text-white/55">Loading signed NDAs…</p>}
+      {status === "offline" && (
+        <p className="mt-3 text-xs text-white/55">Supabase is not configured, so signed NDAs cannot be listed.</p>
+      )}
+      {status === "error" && (
+        <p className="mt-3 text-xs text-rose-200">Could not load signed NDAs. Confirm the nda_acceptances table exists.</p>
+      )}
+      {status === "ready" && rows.length === 0 && (
+        <p className="mt-3 text-xs text-white/55">No one has accepted the NDA yet.</p>
+      )}
+      {status === "ready" && rows.length > 0 && (
+        <ul className="mt-3 divide-y divide-white/10 overflow-hidden rounded-xl border border-white/10">
+          {rows.map((row) => (
+            <li key={`${row.tester_name}-${row.created_at}`} className="flex items-center justify-between gap-3 px-3 py-2.5">
+              <div className="min-w-0">
+                <p className="truncate text-sm font-bold text-white">{row.tester_name}</p>
+                <p className="truncate text-xs text-white/50">{row.tester_email || "No email"}</p>
+              </div>
+              <time dateTime={row.created_at} className="shrink-0 text-[11px] font-semibold text-lime-200">
+                {new Date(row.created_at).toLocaleString(undefined, {
+                  dateStyle: "medium",
+                  timeStyle: "short",
+                })}
+              </time>
+            </li>
+          ))}
+        </ul>
+      )}
+    </section>
+  );
+}
 
 function busiestCorridor(bookings: Booking[]) {
   const holds = new Map<string, number>();
@@ -86,6 +169,8 @@ export function SuperAdmin({
           Live counts from student gate passes, Baze Eats orders, shuttle holds, and marketplace posts on this browser.
         </p>
       </div>
+
+      <SignedNdas />
 
       <div className="grid gap-3 md:grid-cols-3">
         {metrics.map((metric) => {
